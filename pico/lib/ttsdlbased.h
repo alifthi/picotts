@@ -2,7 +2,6 @@
 #define TTSDLBASED_H
 
 #include <stddef.h>
-#include <tensorflow/lite/c/c_api.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -15,13 +14,12 @@ typedef struct {
     float speed_ratio;
 } TTSConfig;
 
-typedef struct {
-    TfLiteInterpreter* text2mel_interpreter;
-    TfLiteInterpreter* vocoder_interpreter;
-    char* processor_path;
-    TTSConfig config;
-} TTSContext;
+/* Opaque: the inference backend  */
+typedef struct TTSContext TTSContext;
 
+/*
+ * Loads a text-to-mel model and a vocoder model, both in ONNX format.
+ */
 TTSContext* tts_initialize(const char* text2mel_model_path,
                         const char* vocoder_model_path,
                         const char* processor_path,
